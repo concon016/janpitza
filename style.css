@@ -516,6 +516,11 @@ main {
   color: var(--text);
 }
 
+.drinks-list .price {
+  color: var(--tomato);
+  font-weight: 600;
+}
+
 /* ---------- About / story ---------- */
 .about-grid {
   display: grid;
