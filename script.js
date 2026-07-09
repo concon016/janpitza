@@ -44,39 +44,24 @@ function initForms() {
     const status = form.querySelector('.form-status') || document.getElementById('formStatus');
     const submitBtn = form.querySelector('.form-submit');
 
-    form.addEventListener('submit', async (e) => {
+    // Not: bu form gerçek bir backend'e bağlı değil (demo sitesi) —
+    // gönderim yalnızca arayüzde simüle edilir, hiçbir yere veri iletilmez.
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Gönderiliyor...';
       if (status) { status.textContent = ''; status.className = 'form-status'; }
 
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        });
-        const result = await response.json();
-
-        if (result.success) {
-          if (status) {
-            status.textContent = 'Alındı! En kısa sürede seninle iletişime geçeceğiz.';
-            status.classList.add('success');
-          }
-          form.reset();
-        } else {
-          throw new Error(result.message || 'Gönderim başarısız');
-        }
-      } catch (err) {
+      setTimeout(() => {
         if (status) {
-          status.textContent = 'Bir hata oluştu, lütfen tekrar dene veya bizi telefonla ara.';
-          status.classList.add('error');
+          status.textContent = 'Alındı! En kısa sürede seninle iletişime geçeceğiz.';
+          status.classList.add('success');
         }
-      } finally {
+        form.reset();
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
-      }
+      }, 700);
     });
   });
 }
