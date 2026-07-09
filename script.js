@@ -11,7 +11,75 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initHeroCanvas();
   initHeroInteraction();
+  initForms();
+  initScrollProgress();
+  initTabTitleTrick();
 });
+
+// Scroll ilerleme çubuğu
+function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.prepend(bar);
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  });
+}
+
+// Sekme başlığı tuzağı
+function initTabTitleTrick() {
+  const originalTitle = document.title;
+  document.addEventListener('visibilitychange', () => {
+    document.title = document.hidden ? 'Seni bekliyoruz!' : originalTitle;
+  });
+}
+
+// Rezervasyon ve iletişim formları (Web3Forms üzerinden gerçek gönderim)
+function initForms() {
+  const forms = document.querySelectorAll('#reservationForm, #contactForm');
+  forms.forEach((form) => {
+    const status = form.querySelector('.form-status') || document.getElementById('formStatus');
+    const submitBtn = form.querySelector('.form-submit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Gönderiliyor...';
+      if (status) { status.textContent = ''; status.className = 'form-status'; }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          if (status) {
+            status.textContent = 'Alındı! En kısa sürede seninle iletişime geçeceğiz.';
+            status.classList.add('success');
+          }
+          form.reset();
+        } else {
+          throw new Error(result.message || 'Gönderim başarısız');
+        }
+      } catch (err) {
+        if (status) {
+          status.textContent = 'Bir hata oluştu, lütfen tekrar dene veya bizi telefonla ara.';
+          status.classList.add('error');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  });
+}
 
 // Fareyi takip eden başlık yaklaşması
 function initHeroInteraction() {

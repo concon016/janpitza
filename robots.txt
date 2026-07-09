@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janpitza.vercel.app/sitemap.xml

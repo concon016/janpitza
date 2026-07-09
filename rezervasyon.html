@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervasyon | Jan Pitza</title>
+<meta name="description" content="Jan Pitza'da masanı ayırt — hızlı ve kolay online rezervasyon formu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janpitza.vercel.app/rezervasyon.html">
+<meta property="og:title" content="Rezervasyon | Jan Pitza">
+<meta property="og:description" content="Jan Pitza'da masanı ayırt — hızlı ve kolay online rezervasyon formu.">
+<meta property="og:image" content="https://janpitza.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rezervasyon | Jan Pitza">
+<meta name="twitter:description" content="Jan Pitza'da masanı ayırt — hızlı ve kolay online rezervasyon formu.">
+<meta name="twitter:image" content="https://janpitza.vercel.app/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo hologram-text">JAN PITZA</a>
+  <nav class="links">
+    <a href="index.html">Anasayfa</a>
+    <a href="menu.html">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html" class="active">Rezervasyon</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+  <div class="menu-toggle">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-top: 160px;">
+    <div class="section-head">
+      <span class="kicker">Masanı Ayırt</span>
+      <h2 class="hologram-text">Rezervasyon Yap</h2>
+      <p>Formu doldur, seni en kısa sürede telefon veya e-posta ile teyit edelim.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="form-card">
+        <form id="reservationForm">
+          <input type="hidden" name="access_key" value="ebf6b3e2-e45d-43af-aa3c-7072c4787fe0">
+          <input type="hidden" name="subject" value="Jan Pitza — Yeni Rezervasyon Talebi">
+          <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Ad Soyad</label>
+              <input type="text" name="name" placeholder="Adın Soyadın" required>
+            </div>
+            <div class="form-field">
+              <label>Telefon</label>
+              <input type="tel" name="phone" placeholder="05XX XXX XX XX" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>E-posta</label>
+            <input type="email" name="email" placeholder="ornek@eposta.com" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tarih</label>
+              <input type="date" name="date" required>
+            </div>
+            <div class="form-field">
+              <label>Saat</label>
+              <input type="time" name="time" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Kişi Sayısı</label>
+            <select name="guests" required>
+              <option value="">Seç</option>
+              <option>1 Kişi</option>
+              <option>2 Kişi</option>
+              <option>3 Kişi</option>
+              <option>4 Kişi</option>
+              <option>5 Kişi</option>
+              <option>6 Kişi</option>
+              <option>7+ Kişi (bizi arayın)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Özel İstek (opsiyonel)</label>
+            <textarea name="message" rows="3" placeholder="Doğum günü, alerji notu, özel oturma tercihi vb."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">Rezervasyonu Gönder</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+
+      <div class="info-card">
+        <h3>Bilmen Gerekenler</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Rezervasyonlar en fazla 4 saat öncesine kadar ücretsiz iptal edilebilir.</li>
+          <li><span class="tip-dot"></span>7 kişi ve üzeri gruplar için lütfen doğrudan bizi arayın, size özel bir düzenleme yapalım.</li>
+          <li><span class="tip-dot"></span>Rezervasyonunu onaylamak için seni telefon veya e-posta ile arayacağız.</li>
+          <li><span class="tip-dot"></span>Masalar rezervasyon saatinden 15 dakika sonrasına kadar tutulur.</li>
+          <li><span class="tip-dot"></span>Özel gün kutlamaları (doğum günü vb.) için not kısmına yazman yeterli, sürprizini birlikte planlayalım.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo hologram-text">JAN PITZA</div>
+  <div class="foot-links">
+    <a href="index.html">Anasayfa</a>
+    <a href="menu.html">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html">Rezervasyon</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </div>
+  <p>Yapı Anonim Sokak, Şişli / İstanbul</p>
+  <p>&copy; 2026 Jan Pitza. Tüm hakları saklıdır.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

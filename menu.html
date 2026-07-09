@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Menü | Jan Pitza</title>
-<meta name="description" content="Jan Pitza menüsü — 6 çeşit pizza ve meşrubatlar.">
+<meta name="description" content="Jan Pitza menüsü — başlangıçlar, 6 çeşit pizza, tatlılar ve meşrubatlar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janpitza.vercel.app/menu.html">
+<meta property="og:title" content="Menü | Jan Pitza">
+<meta property="og:description" content="Jan Pitza menüsü — başlangıçlar, 6 çeşit pizza, tatlılar ve meşrubatlar.">
+<meta property="og:image" content="https://janpitza.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Menü | Jan Pitza">
+<meta name="twitter:description" content="Jan Pitza menüsü — başlangıçlar, 6 çeşit pizza, tatlılar ve meşrubatlar.">
+<meta name="twitter:image" content="https://janpitza.vercel.app/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +29,8 @@
   <nav class="links">
     <a href="index.html">Anasayfa</a>
     <a href="menu.html" class="active">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html">Rezervasyon</a>
     <a href="hakkimizda.html">Hakkımızda</a>
     <a href="iletisim.html">İletişim</a>
   </nav>
@@ -24,6 +41,32 @@
 
 <main>
   <section class="section" style="padding-top: 160px;">
+    <div class="section-head">
+      <span class="kicker">Önce Bir Şeyler Atıştırın</span>
+      <h2 class="hologram-text">Başlangıçlar</h2>
+      <p>Ana yemeğe geçmeden önce damak tadınızı açacak seçenekler.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card menu-card">
+        <div class="pizza-photo">
+          <img src="https://images.pexels.com/photos/7432991/pexels-photo-7432991.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bruschetta" loading="lazy">
+        </div>
+        <h3>Bruschetta</h3>
+        <p class="desc">Kızarmış ekmek üzerinde taze domates, sarımsak ve fesleğenle hazırlanan klasik İtalyan başlangıcı.</p>
+      </div>
+
+      <div class="card menu-card">
+        <div class="pizza-photo">
+          <img src="https://images.pexels.com/photos/27662746/pexels-photo-27662746.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caprese salatası" loading="lazy">
+        </div>
+        <h3>Caprese Salatası</h3>
+        <p class="desc">Taze mozzarella, domates ve fesleğenin zeytinyağı ile buluştuğu hafif ve ferahlatıcı bir seçim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="section-head">
       <span class="kicker">Lezzetlerimiz</span>
       <h2 class="hologram-text">Pizza Menüsü</h2>
@@ -95,10 +138,34 @@
       <li><span>Meyve Suyu</span><span class="price">65 ₺</span></li>
     </ul>
   </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Tatlı Kaçamağı</span>
+      <h2 class="hologram-text">Tatlılar</h2>
+    </div>
+    <div class="grid" style="max-width: 420px; margin: 0 auto;">
+      <div class="card menu-card">
+        <div class="pizza-photo">
+          <img src="https://images.pexels.com/photos/13177921/pexels-photo-13177921.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tiramisu" loading="lazy">
+        </div>
+        <h3>Tiramisu</h3>
+        <p class="desc">Kahve ile ıslatılmış kedidili bisküvi ve mascarpone kreması ile hazırlanan ev yapımı klasik.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="logo hologram-text">JAN PITZA</div>
+  <div class="foot-links">
+    <a href="index.html">Anasayfa</a>
+    <a href="menu.html">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html">Rezervasyon</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </div>
   <p>Yapı Anonim Sokak, Şişli / İstanbul</p>
   <p>&copy; 2026 Jan Pitza. Tüm hakları saklıdır.</p>
 </footer>

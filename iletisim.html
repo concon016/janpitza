@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>İletişim | Jan Pitza</title>
-<meta name="description" content="Jan Pitza ile iletişime geçin — adres, telefon ve çalışma saatleri.">
+<meta name="description" content="Jan Pitza ile iletişime geçin — adres, telefon, çalışma saatleri ve mesaj formu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janpitza.vercel.app/iletisim.html">
+<meta property="og:title" content="İletişim | Jan Pitza">
+<meta property="og:description" content="Jan Pitza ile iletişime geçin — adres, telefon, çalışma saatleri ve mesaj formu.">
+<meta property="og:image" content="https://janpitza.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="İletişim | Jan Pitza">
+<meta name="twitter:description" content="Jan Pitza ile iletişime geçin — adres, telefon, çalışma saatleri ve mesaj formu.">
+<meta name="twitter:image" content="https://janpitza.vercel.app/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +29,8 @@
   <nav class="links">
     <a href="index.html">Anasayfa</a>
     <a href="menu.html">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html">Rezervasyon</a>
     <a href="hakkimizda.html">Hakkımızda</a>
     <a href="iletisim.html" class="active">İletişim</a>
   </nav>
@@ -27,7 +44,7 @@
     <div class="section-head">
       <span class="kicker">Bize Ulaşın</span>
       <h2 class="hologram-text">İletişim</h2>
-      <p>Sorularınız veya rezervasyon talepleriniz için bize ulaşabilirsiniz.</p>
+      <p>Sorularınız için mesaj bırakabilir ya da doğrudan arayabilirsiniz.</p>
     </div>
 
     <div class="contact-grid">
@@ -51,17 +68,50 @@
         </div>
       </div>
 
-      <a class="map-placeholder" href="https://www.google.com/maps/search/?api=1&query=%C5%9Ei%C5%9Fli%20%C4%B0stanbul" target="_blank" rel="noopener">
-        <span class="pin">📍</span>
-        <div>Yapı Anonim Sokak, Şişli</div>
-        <div style="color: var(--tomato); font-size: 0.85rem;">Haritada aç →</div>
-      </a>
+      <div class="form-card">
+        <form id="contactForm">
+          <input type="hidden" name="access_key" value="ebf6b3e2-e45d-43af-aa3c-7072c4787fe0">
+          <input type="hidden" name="subject" value="Jan Pitza — Yeni İletişim Mesajı">
+          <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Adın</label>
+              <input type="text" name="name" placeholder="Adın Soyadın" required>
+            </div>
+            <div class="form-field">
+              <label>E-posta</label>
+              <input type="email" name="email" placeholder="ornek@eposta.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Mesajın</label>
+            <textarea name="message" rows="4" placeholder="Sorunu veya notunu yaz..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Gönder</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
     </div>
+
+    <a class="map-placeholder" href="https://www.google.com/maps/search/?api=1&query=%C5%9Ei%C5%9Fli%20%C4%B0stanbul" target="_blank" rel="noopener" style="max-width: 900px; margin: 24px auto 0;">
+      <span class="pin">📍</span>
+      <div>Yapı Anonim Sokak, Şişli</div>
+      <div style="color: var(--tomato); font-size: 0.85rem;">Haritada aç →</div>
+    </a>
   </section>
 </main>
 
 <footer>
   <div class="logo hologram-text">JAN PITZA</div>
+  <div class="foot-links">
+    <a href="index.html">Anasayfa</a>
+    <a href="menu.html">Menü</a>
+    <a href="galeri.html">Galeri</a>
+    <a href="rezervasyon.html">Rezervasyon</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
+  </div>
   <p>Yapı Anonim Sokak, Şişli / İstanbul</p>
   <p>&copy; 2026 Jan Pitza. Tüm hakları saklıdır.</p>
 </footer>
